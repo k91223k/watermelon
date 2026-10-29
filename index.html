@@ -1,0 +1,647 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=04fa980d-04de-452e-8880-b7b016bc2508
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="hosting-provider" content="Netlify">
+<meta name="netlify-deploy" content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=04fa980d-04de-452e-8880-b7b016bc2508">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>花蓮鳳林國哥大西瓜｜產地直送</title>
+
+    <!-- 分享連結時的預覽圖／標題／說明（LINE、FB、IG 等都會讀這裡） -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="花蓮鳳林國哥大西瓜｜產地直送">
+    <meta property="og:description" content="花蓮土地．農夫親手挑選．產地直送到家">
+
+    <!-- ⚠️ 請將下方的網址換成您網站部署後的實際「絕對網址」，傳 LINE 時圖片才顯示得出來 -->
+    <meta property="og:image" content="https://merry-concha-26b17d.netlify.app/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://merry-concha-26b17d.netlify.app/og-image.jpg">
+
+    <!-- 網站小圖示（已修復標籤） -->
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --rind-dark: #1F5D3A;
+            /* 西瓜皮深綠 */
+            --rind-light: #8FBF63;
+            /* 西瓜皮淺綠條紋 */
+            --flesh-red: #E4483C;
+            /* 西瓜紅肉 */
+            --seed: #221F1A;
+            /* 西瓜籽黑 */
+            --paper: #FBF3E7;
+            /* 牛皮紙米白 */
+            --stamp: #C97A2B;
+            /* 印章橘 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--paper);
+            color: var(--seed);
+        }
+
+        .font-display {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 西瓜切面裝飾圓 */
+        .melon-slice {
+            background:
+                radial-gradient(circle at center, var(--flesh-red) 0 58%, #fff 58% 63%, var(--rind-light) 63% 78%, var(--rind-dark) 78% 100%);
+            box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .05);
+        }
+
+        .melon-slice .seed {
+            position: absolute;
+            width: 6px;
+            height: 9px;
+            background: var(--seed);
+            border-radius: 50%;
+            transform: rotate(var(--r, 0deg));
+        }
+
+        .stamp-border {
+            border: 2px dashed var(--stamp);
+        }
+
+        .size-card input:checked+.size-card-inner {
+            border-color: var(--flesh-red);
+            background-color: #fff;
+            box-shadow: 0 6px 0 0 var(--rind-dark);
+        }
+
+        .size-card-inner {
+            transition: all .15s ease;
+            border: 2px solid #d7c9ad;
+            box-shadow: 0 6px 0 0 #d7c9ad;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stripe-divider {
+            height: 10px;
+            background: repeating-linear-gradient(135deg, var(--rind-dark) 0 10px, var(--rind-light) 10px 20px);
+        }
+
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-6deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(-3deg);
+            }
+        }
+
+        .float-anim {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .btn-press:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 0 var(--rind-dark) !important;
+        }
+
+        .contact-pill {
+            transition: all .15s ease;
+        }
+
+        .contact-pill:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Top bar -->
+    <div class="bg-[var(--rind-dark)] text-[var(--paper)]">
+        <div class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+            <p class="tracking-[0.2em] text-xs text-[var(--rind-light)]">HUALIEN WATERMELON FARM · 花蓮鳳林國哥大西瓜</p>
+            <div class="flex flex-wrap gap-2">
+                <a href="https://line.me/R/ti/p/%40nsf5136k" target="_blank" rel="noopener"
+                    class="contact-pill inline-flex items-center gap-1.5 bg-[#06C755] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-[0_2px_0_0_#049945]">
+                    <span>💬 加LINE詢問／訂購</span>
+                </a>
+                <a href="https://www.facebook.com/tel0920968892" target="_blank" rel="noopener"
+                    class="contact-pill inline-flex items-center gap-1.5 bg-[#1877F2] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-[0_2px_0_0_#0f5bc4]">
+                    <span>👍 FB粉絲專頁</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="relative overflow-hidden bg-[var(--paper)]">
+        <div class="stripe-divider absolute bottom-0 left-0 right-0"></div>
+        <div class="max-w-5xl mx-auto px-6 pt-8 pb-12 md:pt-10 md:pb-16">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-12">
+                <div class="flex-1 text-center md:text-left">
+                    <p
+                        class="inline-block bg-[var(--flesh-red)] text-white text-xs font-bold tracking-[0.2em] px-3 py-1 rounded-full mb-4">
+                        產地直送 · 現採現出貨
+                    </p>
+                    <h1 class="font-display text-4xl md:text-6xl font-black leading-tight text-[var(--rind-dark)]">
+                        花蓮鳳林<br class="hidden md:block" />國哥大西瓜
+                    </h1>
+                    <p class="mt-4 text-[var(--seed)]/70 text-base md:text-lg">脆！甜！沙！花蓮頂級國哥西瓜一口咬下就是阿沙力！</p>
+                    <a href="#order"
+                        class="btn-press inline-block mt-6 bg-[var(--flesh-red)] text-white font-display font-bold text-lg px-8 py-3 rounded-lg shadow-[0_6px_0_0_#a52a20] hover:brightness-105">
+                        立即選購 →
+                    </a>
+                </div>
+                <div class="relative shrink-0">
+                    <div class="melon-slice float-anim absolute -top-4 -right-4 w-14 h-14 rounded-full hidden md:block">
+                        <div class="seed" style="top:35%; left:40%; --r:20deg;"></div>
+                        <div class="seed" style="top:55%; left:55%; --r:-15deg;"></div>
+                    </div>
+                    <!-- 主視覺圖片 -->
+                    <img src="https://merry-concha-26b17d.netlify.app/og-image.jpg" alt="國哥西瓜品牌圖"
+                        class="w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72 rounded-full object-cover border-[6px] border-white shadow-[0_10px_0_0_var(--rind-light)] bg-white" />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6">
+
+        <!-- 農夫印章介紹 -->
+        <section class="grid md:grid-cols-3 gap-4 mb-14">
+            <div class="bg-white rounded-xl p-5 stamp-border relative">
+                <p class="font-display font-bold text-[var(--flesh-red)] mb-1">產地</p>
+                <p class="text-sm text-[var(--seed)]/80">花蓮鳳林</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 stamp-border relative">
+                <p class="font-display font-bold text-[var(--flesh-red)] mb-1">採收</p>
+                <p class="text-sm text-[var(--seed)]/80">接單後現場敲瓜挑選，當日採收，不提前囤貨。</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 stamp-border relative">
+                <p class="font-display font-bold text-[var(--flesh-red)] mb-1">配送</p>
+                <p class="text-sm text-[var(--seed)]/80">紙箱穩固包裝，全程小心搬運。</p>
+            </div>
+        </section>
+
+        <!-- 取貨地點 -->
+        <section class="mb-16">
+            <div class="flex items-baseline gap-3 mb-6">
+                <h2 class="font-display text-2xl md:text-3xl font-black text-[var(--rind-dark)]">現場取貨地點</h2>
+                <span class="text-xs text-[var(--seed)]/50">歡迎自行到現場購買</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- 地點一：西瓜攤 -->
+                <div class="bg-white rounded-2xl stamp-border overflow-hidden">
+                    <a href="https://www.google.com/maps/search/?api=1&query=975%E8%8A%B1%E8%93%AE%E7%B8%A3%E9%B3%B3%E6%9E%97%E9%8E%AE%E9%B3%B3%E4%BF%A1%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF%E4%B8%80%E6%AE%B5221%E8%99%9F"
+                        target="_blank" rel="noopener" class="block w-full h-40 overflow-hidden">
+                        <!-- 西瓜攤地圖截圖 -->
+                        <img src="https://merry-concha-26b17d.netlify.app/location1.png" alt="西瓜攤位置圖"
+                            class="w-full h-full object-cover hover:brightness-95 transition" />
+                    </a>
+                    <div class="p-5">
+                        <p class="font-display font-bold text-[var(--flesh-red)] mb-1">西瓜攤</p>
+                        <p class="text-sm text-[var(--seed)]/80 mb-4">975 花蓮縣鳳林鎮鳳信里中正路一段221號</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=975%E8%8A%B1%E8%93%AE%E7%B8%A3%E9%B3%B3%E6%9E%97%E9%8E%AE%E9%B3%B3%E4%BF%A1%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF%E4%B8%80%E6%AE%B5221%E8%99%9F"
+                            target="_blank" rel="noopener"
+                            class="btn-press inline-flex items-center gap-2 bg-[var(--rind-dark)] text-white font-bold text-sm px-4 py-2 rounded-lg shadow-[0_4px_0_0_#123d26]">
+                            📍 開啟導航
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 地點二：鐵工廠旁 -->
+                <div class="bg-white rounded-2xl stamp-border overflow-hidden">
+                    <a href="https://www.google.com/maps/search/?api=1&query=23.804167,121.453389" target="_blank"
+                        rel="noopener" class="block w-full h-40 overflow-hidden">
+                        <!-- 鐵工廠地圖截圖 -->
+                        <img src="https://merry-concha-26b17d.netlify.app/location2.png" alt="鐵工廠位置圖"
+                            class="w-full h-full object-cover hover:brightness-95 transition" />
+                    </a>
+                    <div class="p-5">
+                        <p class="font-display font-bold text-[var(--flesh-red)] mb-1">工廠</p>
+                        <p class="text-sm text-[var(--seed)]/80 mb-4">975 花蓮縣鳳林鎮林榮里永福街33號旁鐵工廠</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=23.804167,121.453389"
+                            target="_blank" rel="noopener"
+                            class="btn-press inline-flex items-center gap-2 bg-[var(--rind-dark)] text-white font-bold text-sm px-4 py-2 rounded-lg shadow-[0_4px_0_0_#123d26]">
+                            📍 開啟導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="order" class="mb-16">
+            <div id="soldOutBanner"
+                class="hidden mb-6 bg-[var(--flesh-red)] text-white rounded-2xl p-5 text-center font-display font-bold text-lg shadow-[0_6px_0_0_#a52a20]">
+                <!-- JS 填入售完文字 -->
+            </div>
+
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6">
+                <h2 class="font-display text-2xl md:text-3xl font-black text-[var(--rind-dark)]">選擇規格</h2>
+                <span class="text-xs text-[var(--seed)]/50">大西瓜以顆為單位計價，如要寄送不同地址請填在備註</span>
+            </div>
+
+            <div id="sizeOptions" class="grid sm:grid-cols-3 gap-4 mb-6">
+                <!-- JS 動態產生 -->
+            </div>
+
+            <div
+                class="bg-white rounded-2xl stamp-border p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 justify-between">
+                <div class="flex items-center gap-3">
+                    <label for="qty" class="font-display font-bold text-[var(--rind-dark)]">數量</label>
+                    <div class="flex items-center border-2 border-[var(--rind-dark)] rounded-lg overflow-hidden">
+                        <button type="button" id="qtyMinus"
+                            class="px-3 py-2 bg-[var(--rind-dark)] text-white font-bold btn-press">－</button>
+                        <input id="qty" type="number" min="1" max="20" value="1"
+                            class="w-14 text-center outline-none font-bold" />
+                        <button type="button" id="qtyPlus"
+                            class="px-3 py-2 bg-[var(--rind-dark)] text-white font-bold btn-press">＋</button>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-[var(--seed)]/60">總金額</p>
+                    <p id="totalPrice" class="font-display text-3xl font-black text-[var(--flesh-red)]">NT$ 0</p>
+                    <p id="remoteFeeNotice" class="text-sm text-[var(--seed)]/60 hidden">偏遠地區聯運費：NT$ 0</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="stripe-divider rounded-full mb-16"></div>
+
+        <!-- 收件表單 -->
+        <section class="mb-20">
+            <h2 class="font-display text-2xl md:text-3xl font-black text-[var(--rind-dark)] mb-6">收件資訊</h2>
+
+            <form id="orderForm" class="bg-white rounded-2xl stamp-border p-6 md:p-8 space-y-5">
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-bold text-[var(--rind-dark)] mb-1">收件人姓名 <span
+                                class="text-[var(--flesh-red)]">*</span></label>
+                        <input required name="name" type="text" placeholder="王小明"
+                            class="w-full border-2 border-[#d7c9ad] focus:border-[var(--rind-dark)] rounded-lg px-3 py-2 outline-none transition" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-[var(--rind-dark)] mb-1">聯絡電話 <span
+                                class="text-[var(--flesh-red)]">*</span></label>
+                        <input required name="phone" type="tel" placeholder="0912-345-678"
+                            class="w-full border-2 border-[#d7c9ad] focus:border-[var(--rind-dark)] rounded-lg px-3 py-2 outline-none transition" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-[var(--rind-dark)] mb-1">收件地址 <span
+                            class="text-[var(--flesh-red)]">*</span></label>
+                    <input required name="address" type="text" placeholder="花蓮縣○○鄉○○路123號"
+                        class="w-full border-2 border-[#d7c9ad] focus:border-[var(--rind-dark)] rounded-lg px-3 py-2 outline-none transition" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-[var(--rind-dark)] mb-1">付款方式</label>
+                    <select name="paymentMethod" id="paymentMethod"
+                        class="w-full border-2 border-[#d7c9ad] rounded-lg px-3 py-2 outline-none bg-[#f5efe1]"
+                        disabled>
+                        <option value="轉帳匯款" selected>轉帳匯款</option>
+                    </select>
+                    <p class="text-xs text-[var(--seed)]/50 mt-1">目前僅提供銀行轉帳匯款</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-[var(--rind-dark)] mb-1">匯款帳戶後五碼 <span
+                            class="text-[var(--flesh-red)]">*</span></label>
+                    <input required name="last5" type="text" inputmode="numeric" maxlength="5" pattern="\d{5}"
+                        placeholder="12345"
+                        class="w-full border-2 border-[#d7c9ad] focus:border-[var(--rind-dark)] rounded-lg px-3 py-2 outline-none transition" />
+                    <p class="text-xs text-[var(--seed)]/50 mt-1">請填寫匯款帳戶末五碼，以便核對款項</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-[var(--rind-dark)] mb-1">配送備註</label>
+                    <textarea name="note" rows="2" placeholder="例如：管理室代收、白天無人請放門口等"
+                        class="w-full border-2 border-[#d7c9ad] focus:border-[var(--rind-dark)] rounded-lg px-3 py-2 outline-none transition"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between flex-wrap gap-3">
+                    <div class="text-sm">
+                        <span class="text-[var(--seed)]/60">應付金額：</span>
+                        <span id="totalPriceForm" class="font-display font-black text-xl text-[var(--flesh-red)]">NT$
+                            0</span>
+                        <p id="remoteFeeFormNotice" class="text-xs text-[var(--seed)]/60 hidden">偏遠地區聯運費：NT$ 0</p>
+                    </div>
+                    <button type="submit" id="submitBtn"
+                        class="bg-[var(--flesh-red)] text-white font-display font-bold text-lg px-8 py-3 rounded-lg shadow-[0_6px_0_0_#a52a20] btn-press hover:brightness-105">
+                        確認送出訂單
+                    </button>
+                </div>
+                <p id="formError" class="text-sm text-[var(--flesh-red)] hidden"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bg-[var(--rind-dark)] text-[var(--paper)]/70 text-center text-xs py-6">
+        花蓮鳳林國哥大西瓜 © 產地直送，感謝支持在地小農
+    </footer>
+
+    <!-- 感謝視窗 -->
+    <div id="thankModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
+        <div class="bg-[var(--paper)] max-w-md w-full rounded-2xl stamp-border p-6 md:p-8 relative">
+            <div class="melon-slice w-16 h-16 rounded-full mx-auto mb-4"></div>
+            <h3 class="font-display text-2xl font-black text-[var(--rind-dark)] text-center mb-2">訂購成功，感謝您！</h3>
+            <p class="text-center text-sm text-[var(--seed)]/70 mb-5">訂單編號：<span id="modalOrderId"
+                    class="font-bold"></span><br />我們將盡快為您安排採收與配送。</p>
+
+            <div class="bg-white rounded-xl p-4 border-2 border-dashed border-[var(--stamp)] text-sm space-y-1 mb-6">
+                <p class="font-display font-bold text-[var(--rind-dark)] mb-1">請於 24 小時內完成匯款</p>
+                <p>銀行：<span class="font-bold">郵局（代碼700）</span></p>
+                <p>戶名：<span class="font-bold">徐瑞琴</span></p>
+                <p>帳號：<span class="font-bold">0091220-0273041</span></p>
+                <p class="text-xs text-[var(--seed)]/50 pt-1">＊請確認匯款後五碼與訂單填寫一致，以利核對</p>
+            </div>
+
+            <button id="closeModal"
+                class="w-full bg-[var(--rind-dark)] text-white font-display font-bold py-3 rounded-lg shadow-[0_6px_0_0_#123d26] btn-press">
+                關閉視窗
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================
+           ★ 之後要改金額 / 規格，只要改這裡即可 ★
+           ============================================================ */
+        const SIZES = [
+            { id: "large", label: "大顆", desc: "33台斤以上", price: 950 },
+            { id: "medium", label: "中顆", desc: "30±2台斤", price: 850 },
+            { id: "small", label: "小顆", desc: "25±2台斤", price: 750 },
+        ];
+
+        // ⚠️ 售完／產季狀態開關：
+        // 想暫停接單（例如賣完了、還沒到產季），把 SOLD_OUT 改成 true 即可，
+        // 網站會顯示下面的提示文字，並且鎖住送出按鈕，不用改其他任何地方。
+        // 要恢復接單，改回 false 就好。
+        const SOLD_OUT = false;
+        const SOLD_OUT_MESSAGE = "🍉 本季西瓜已全數售完，感謝大家的支持！下一季開賣會另行公告。";
+
+        // ⚠️ 請將此網址換成你部署 GAS 後取得的 Web App 網址
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbzpGCTkfnN3qbbs2SZS_UETaJdUWifjLnFuUp9Mt_MRD88HHi4PhCIk4mVJdysE1VMzmQ/exec";
+        /* ============================================================ */
+
+        // 新竹物流偏遠地區規則：keywords 為關鍵字陣列，fee 為對應聯運費（NT$）
+        const remoteAreaRules = [
+            // 新北市
+            { keywords: ["烏來區", "烏來"], fee: 140 },
+            { keywords: ["坪林區", "坪林"], fee: 90 },
+            { keywords: ["石碇區", "石碇"], fee: 80 },
+            { keywords: ["貢寮", "雙溪", "平溪", "石門", "金山", "萬里", "瑞芳", "九份", "金瓜石"], fee: 100 },
+            { keywords: ["三峽區五寮", "三峽區有木", "三峽區插角", "五寮", "有木", "插角"], fee: 50 },
+            
+            // 桃園市
+            { keywords: ["復興區", "復興鄉", "拉拉山", "巴陵", "達觀山", "大溪區復興里", "大溪區新峰里"], fee: 175 },
+            
+            // 新竹縣
+            { keywords: ["尖石鄉", "尖石", "五峰鄉", "五峰", "關西鎮錦山", "關西鎮玉山"], fee: 90 },
+            
+            // 苗栗縣
+            { keywords: ["南庄鄉", "南庄", "獅潭鄉", "獅潭", "泰安鄉", "泰安"], fee: 150 },
+            
+            // 台中市
+            { keywords: ["和平區梨山", "和平區谷關", "和平區環山", "梨山", "谷關", "環山", "大梨山"], fee: 400 },
+            
+            // 南投縣
+            { keywords: ["仁愛鄉", "仁愛", "信義鄉", "信義", "力行", "翠巒", "東埔", "發祥"], fee: 200 },
+            { keywords: ["鹿谷鄉和雅", "溪頭"], fee: 230 },
+            
+            // 雲林縣
+            { keywords: ["古坑鄉草嶺", "草嶺", "樟湖", "古坑山區"], fee: 350 },
+            { keywords: ["台西鄉", "四湖鄉", "東勢鄉", "水林鄉", "口湖鄉", "台西", "四湖", "東勢", "水林", "口湖"], fee: 50 },
+            
+            // 嘉義縣
+            { keywords: ["阿里山鄉", "阿里山", "大埔鄉", "大埔", "梅山鄉瑞里", "瑞里", "太平村"], fee: 400 },
+            { keywords: ["竹崎鄉奮起湖", "奮起湖", "石棹", "隙頂", "番路鄉"], fee: 170 },
+            
+            // 台南市
+            { keywords: ["白河區關仔嶺", "關仔嶺", "東山區山區", "楠西", "南化", "龍崎", "左鎮", "玉井"], fee: 100 },
+            
+            // 高雄市
+            { keywords: ["桃源區", "那瑪夏區", "茂林區", "桃源", "那瑪夏", "茂林"], fee: 260 },
+            { keywords: ["六龜區", "甲仙區", "內門區", "杉林區", "田寮區", "六龜", "甲仙"], fee: 100 },
+            
+            // 屏東縣
+            { keywords: ["霧台鄉", "來義鄉", "春日鄉", "泰武鄉", "獅子鄉", "霧台", "來義", "春日", "泰武", "獅子"], fee: 220 },
+            { keywords: ["恆春鎮", "滿州鄉", "車城鄉", "枋山鄉", "小琉球", "琉球鄉", "恆春", "墾丁"], fee: 80 },
+            
+            // 宜蘭縣
+            { keywords: ["大同鄉", "南澳鄉", "大同", "南澳"], fee: 200 },
+            { keywords: ["員山鄉中華村", "福山植物園", "東澳"], fee: 150 },
+            
+            // 花蓮縣
+            { keywords: ["秀林鄉天祥", "天祥", "和平村", "崇德", "壽豐鄉月眉", "鹽寮", "水璉", "豐濱鄉", "豐濱", "瑞穗鄉奇美", "奇美"], fee: 120 },
+            
+            // 台東縣
+            { keywords: ["海端鄉", "海端", "利稻", "霧鹿", "長濱鄉", "長濱", "成功鎮", "東河鄉北源", "達仁鄉", "金峰鄉"], fee: 150 },
+            
+            // 離島地區
+            { keywords: ["澎湖縣", "金門縣", "烈嶼鄉", "小金門", "澎湖", "金門"], fee: 300 }
+        ];
+
+        // 根據收件地址判斷是否為偏遠地區並回傳聯運費，無則回傳 0
+        function getRemoteFee(address) {
+            if (!address) return 0;
+            const a = address.replace(/\s+/g, "");
+            for (const rule of remoteAreaRules) {
+                for (const kw of rule.keywords) {
+                    if (a.includes(kw)) return rule.fee;
+                }
+            }
+            return 0;
+        }
+
+        let selectedSizeId = SIZES[0].id;
+
+        function renderSizeOptions() {
+            const wrap = document.getElementById("sizeOptions");
+            wrap.innerHTML = SIZES.map((s, i) => `
+    <label class="size-card block cursor-pointer h-full">
+      <input type="radio" name="size" value="${s.id}" class="hidden" ${i === 0 ? "checked" : ""} />
+      <div class="size-card-inner bg-white rounded-2xl p-5 text-center">
+        <p class="font-display text-lg font-bold text-[var(--rind-dark)]">${s.label}</p>
+        <p class="text-xs text-[var(--seed)]/60 mb-2">${s.desc}</p>
+        <p class="font-display text-2xl font-black text-[var(--flesh-red)]">NT$ ${s.price}</p>
+      </div>
+    </label>
+  `).join("");
+
+            wrap.querySelectorAll('input[name="size"]').forEach(input => {
+                input.addEventListener("change", (e) => {
+                    selectedSizeId = e.target.value;
+                    updateTotal();
+                });
+            });
+        }
+
+        function getSelectedSize() {
+            return SIZES.find(s => s.id === selectedSizeId);
+        }
+
+        function updateTotal() {
+            const qty = parseInt(document.getElementById("qty").value || "1", 10);
+            const size = getSelectedSize();
+            const baseTotal = size.price * qty;
+            const address = (document.querySelector('input[name="address"]')?.value || "").trim();
+            const remoteFee = getRemoteFee(address);
+            const finalTotal = baseTotal + remoteFee;
+
+            document.getElementById("totalPrice").textContent = `NT$ ${finalTotal.toLocaleString()}`;
+            document.getElementById("totalPriceForm").textContent = `NT$ ${finalTotal.toLocaleString()}`;
+
+            const notice = document.getElementById("remoteFeeNotice");
+            const noticeForm = document.getElementById("remoteFeeFormNotice");
+            if (remoteFee > 0) {
+                notice.textContent = `偏遠地區聯運費：NT$ ${remoteFee.toLocaleString()}`;
+                notice.classList.remove("hidden");
+                noticeForm.textContent = `偏遠地區聯運費：NT$ ${remoteFee.toLocaleString()}`;
+                noticeForm.classList.remove("hidden");
+            } else {
+                notice.classList.add("hidden");
+                noticeForm.classList.add("hidden");
+            }
+        }
+
+        document.getElementById("qtyMinus").addEventListener("click", () => {
+            const qtyInput = document.getElementById("qty");
+            qtyInput.value = Math.max(1, parseInt(qtyInput.value || "1", 10) - 1);
+            updateTotal();
+        });
+        document.getElementById("qtyPlus").addEventListener("click", () => {
+            const qtyInput = document.getElementById("qty");
+            qtyInput.value = Math.min(20, parseInt(qtyInput.value || "1", 10) + 1);
+            updateTotal();
+        });
+        document.getElementById("qty").addEventListener("input", updateTotal);
+
+        renderSizeOptions();
+        updateTotal();
+
+        // 當使用者在收件地址輸入時，動態重新計算是否有偏遠地區聯運費
+        const addrInput = document.querySelector('input[name="address"]');
+        if (addrInput) addrInput.addEventListener('input', updateTotal);
+
+        function applySoldOutState() {
+            if (!SOLD_OUT) return;
+
+            const banner = document.getElementById("soldOutBanner");
+            banner.textContent = SOLD_OUT_MESSAGE;
+            banner.classList.remove("hidden");
+
+            document.getElementById("qty").disabled = true;
+            document.getElementById("qtyMinus").disabled = true;
+            document.getElementById("qtyPlus").disabled = true;
+            document.querySelectorAll('input[name="size"]').forEach(el => el.disabled = true);
+
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.textContent = "目前暫停接單";
+            btn.classList.add("opacity-50", "cursor-not-allowed");
+        }
+        applySoldOutState();
+
+        /* ---------------- 表單送出 ---------------- */
+        const form = document.getElementById("orderForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const formError = document.getElementById("formError");
+
+        function genOrderId() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, "0");
+            const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+            return `WM${stamp}${Math.floor(Math.random() * 90 + 10)}`;
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (SOLD_OUT) return;
+            formError.classList.add("hidden");
+
+            const fd = new FormData(form);
+            const last5 = fd.get("last5").trim();
+            if (!/^\d{5}$/.test(last5)) {
+                formError.textContent = "請正確填寫匯款帳戶後五碼（5 碼數字）";
+                formError.classList.remove("hidden");
+                return;
+            }
+
+            const size = getSelectedSize();
+            const qty = parseInt(document.getElementById("qty").value || "1", 10);
+            const baseTotal = size.price * qty;
+            const remoteFee = getRemoteFee((fd.get("address") || "").trim());
+            const total = baseTotal + remoteFee;
+            const orderId = genOrderId();
+
+            const payload = {
+                orderId,
+                name: fd.get("name").trim(),
+                phone: fd.get("phone").trim(),
+                address: fd.get("address").trim(),
+                sizeLabel: `${size.label}（${size.desc}）`,
+                qty,
+                total,
+                remoteFee,
+                paymentMethod: "轉帳匯款",
+                last5,
+                note: fd.get("note").trim(),
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "送出中...";
+
+            try {
+                await fetch(GAS_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload),
+                });
+
+                document.getElementById("modalOrderId").textContent = orderId;
+                document.getElementById("thankModal").classList.remove("hidden");
+                form.reset();
+                document.querySelector('input[name="size"]').checked = true;
+                selectedSizeId = SIZES[0].id;
+                document.getElementById("qty").value = 1;
+                updateTotal();
+
+            } catch (err) {
+                formError.textContent = "送出失敗，請確認網路連線後再試一次。";
+                formError.classList.remove("hidden");
+                console.error(err);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "確認送出訂單";
+            }
+        });
+
+        document.getElementById("closeModal").addEventListener("click", () => {
+            document.getElementById("thankModal").classList.add("hidden");
+        });
+    </script>
+
+</body>
+
+</html>
