@@ -5,7 +5,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="og-image.jpg" type="image/jpeg">
+    <link rel="icon" href="og-image.jpg?v=2" type="image/jpeg">
+    <link rel="apple-touch-icon" href="og-image.jpg?v=2">
     <meta name="hosting-provider" content="Netlify">
     <meta name="netlify-deploy" content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=04fa980d-04de-452e-8880-b7b016bc2508">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,8 +22,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://merry-concha-26b17d.netlify.app/og-image.jpg">
 
-    <!-- 網站小圖示（已修復標籤） -->
-    <link rel="icon" type="image/jpeg" href="favicon.jpg">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,7 +172,7 @@
                         <div class="seed" style="top:55%; left:55%; --r:-15deg;"></div>
                     </div>
                     <!-- 主視覺圖片 -->
-                    <img src="https://merry-concha-26b17d.netlify.app/og-image.jpg" alt="國哥西瓜品牌圖"
+                    <img src="og-image.jpg" alt="國哥西瓜品牌圖"
                         class="w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72 rounded-full object-cover border-[6px] border-white shadow-[0_10px_0_0_var(--rind-light)] bg-white" />
                 </div>
             </div>
@@ -211,7 +210,7 @@
                     <a href="https://www.google.com/maps/search/?api=1&query=975%E8%8A%B1%E8%93%AE%E7%B8%A3%E9%B3%B3%E6%9E%97%E9%8E%AE%E9%B3%B3%E4%BF%A1%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF%E4%B8%80%E6%AE%B5221%E8%99%9F"
                         target="_blank" rel="noopener" class="block w-full h-40 overflow-hidden">
                         <!-- 西瓜攤地圖截圖 -->
-                        <img src="https://merry-concha-26b17d.netlify.app/location1.png" alt="西瓜攤位置圖"
+                        <img src="location1.png" alt="西瓜攤位置圖"
                             class="w-full h-full object-cover hover:brightness-95 transition" />
                     </a>
                     <div class="p-5">
@@ -230,7 +229,7 @@
                     <a href="https://www.google.com/maps/search/?api=1&query=23.804167,121.453389" target="_blank"
                         rel="noopener" class="block w-full h-40 overflow-hidden">
                         <!-- 鐵工廠地圖截圖 -->
-                        <img src="https://merry-concha-26b17d.netlify.app/location2.png" alt="鐵工廠位置圖"
+                        <img src="location2.png" alt="鐵工廠位置圖"
                             class="w-full h-full object-cover hover:brightness-95 transition" />
                     </a>
                     <div class="p-5">
@@ -277,6 +276,7 @@
                     <p class="text-xs text-[var(--seed)]/60">總金額</p>
                     <p id="totalPrice" class="font-display text-3xl font-black text-[var(--flesh-red)]">NT$ 0</p>
                     <p id="remoteFeeNotice" class="text-sm text-[var(--seed)]/60 hidden">偏遠地區聯運費：NT$ 0</p>
+                    <p class="text-xs text-[var(--seed)]/50 mt-1">價格已含一般地區運費，偏遠地區另加聯運費（系統自動計算）</p>
                 </div>
             </div>
         </section>
@@ -318,7 +318,7 @@
                         disabled>
                         <option value="轉帳匯款" selected>轉帳匯款</option>
                     </select>
-                    <p class="text-xs text-[var(--seed)]/50 mt-1">目前僅提供銀行轉帳匯款</p>
+                    <p class="text-xs text-[var(--seed)]/50 mt-1">目前僅提供銀行轉帳匯款，送出訂單後會顯示匯款帳號，請於 24 小時內完成匯款。對帳完成後安排採收，以新竹物流寄出。</p>
                 </div>
 
                 <div>
@@ -372,6 +372,18 @@
                 <p>帳號：<span class="font-bold">0091220-0273041</span></p>
                 <p class="text-xs text-[var(--seed)]/50 pt-1">＊請確認匯款後五碼與訂單填寫一致，以利核對</p>
             </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-3">
+                <button id="copyAccountBtn" type="button"
+                    class="bg-white border-2 border-[var(--rind-dark)] text-[var(--rind-dark)] font-display font-bold py-3 rounded-lg btn-press">
+                    複製匯款帳號
+                </button>
+                <a id="lineReportBtn" href="https://line.me/R/ti/p/%40nsf5136k" target="_blank" rel="noopener"
+                    class="bg-[#06C755] text-white font-display font-bold py-3 rounded-lg text-center btn-press">
+                    加 LINE 回報匯款
+                </a>
+            </div>
+            <p class="text-xs text-center text-[var(--seed)]/50 mb-4">匯款後請加官方 LINE 回報訂單編號，方便我們對帳與安排出貨。</p>
 
             <button id="closeModal"
                 class="w-full bg-[var(--rind-dark)] text-white font-display font-bold py-3 rounded-lg shadow-[0_6px_0_0_#123d26] btn-press">
@@ -503,7 +515,8 @@
             const size = getSelectedSize();
             const baseTotal = size.price * qty;
             const address = (document.querySelector('input[name="address"]')?.value || "").trim();
-            const remoteFee = getRemoteFee(address);
+            const remoteFeePerMelon = getRemoteFee(address);
+            const remoteFee = remoteFeePerMelon * qty;
             const finalTotal = baseTotal + remoteFee;
 
             document.getElementById("totalPrice").textContent = `NT$ ${finalTotal.toLocaleString()}`;
@@ -512,9 +525,9 @@
             const notice = document.getElementById("remoteFeeNotice");
             const noticeForm = document.getElementById("remoteFeeFormNotice");
             if (remoteFee > 0) {
-                notice.textContent = `偏遠地區聯運費：NT$ ${remoteFee.toLocaleString()}`;
+                notice.textContent = `偏遠地區聯運費：NT$ ${remoteFee.toLocaleString()}（每顆 NT$ ${remoteFeePerMelon.toLocaleString()} × ${qty} 顆）`;
                 notice.classList.remove("hidden");
-                noticeForm.textContent = `偏遠地區聯運費：NT$ ${remoteFee.toLocaleString()}`;
+                noticeForm.textContent = `偏遠地區聯運費：NT$ ${remoteFee.toLocaleString()}（每顆 NT$ ${remoteFeePerMelon.toLocaleString()} × ${qty} 顆）`;
                 noticeForm.classList.remove("hidden");
             } else {
                 notice.classList.add("hidden");
@@ -578,6 +591,12 @@
             formError.classList.add("hidden");
 
             const fd = new FormData(form);
+            const phone = fd.get("phone").replace(/[\s-]/g, "");
+            if (!/^0\d{8,9}$/.test(phone)) {
+                formError.textContent = "請正確填寫聯絡電話（例如 0912345678）";
+                formError.classList.remove("hidden");
+                return;
+            }
             const last5 = fd.get("last5").trim();
             if (!/^\d{5}$/.test(last5)) {
                 formError.textContent = "請正確填寫匯款帳戶後五碼（5 碼數字）";
@@ -589,13 +608,13 @@
             const qty = parseInt(document.getElementById("qty").value || "1", 10);
             const baseTotal = size.price * qty;
             const remoteFee = getRemoteFee((fd.get("address") || "").trim());
-            const total = baseTotal + remoteFee;
+            const total = baseTotal + remoteFee * qty;
             const orderId = genOrderId();
 
             const payload = {
                 orderId,
                 name: fd.get("name").trim(),
-                phone: fd.get("phone").trim(),
+                phone,
                 address: fd.get("address").trim(),
                 sizeLabel: `${size.label}（${size.desc}）`,
                 qty,
@@ -618,6 +637,8 @@
                 });
 
                 document.getElementById("modalOrderId").textContent = orderId;
+                const lineText = encodeURIComponent(`您好，我已完成訂購與匯款\n訂單編號：${orderId}\n金額：NT$ ${total}\n匯款後五碼：${last5}`);
+                document.getElementById("lineReportBtn").href = `https://line.me/R/oaMessage/%40nsf5136k/?${lineText}`;
                 document.getElementById("thankModal").classList.remove("hidden");
                 form.reset();
                 document.querySelector('input[name="size"]').checked = true;
@@ -632,6 +653,16 @@
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = "確認送出訂單";
+            }
+        });
+
+        document.getElementById("copyAccountBtn").addEventListener("click", async (e) => {
+            try {
+                await navigator.clipboard.writeText("0091220-0273041");
+                e.target.textContent = "已複製 ✓";
+                setTimeout(() => e.target.textContent = "複製匯款帳號", 2000);
+            } catch (err) {
+                e.target.textContent = "複製失敗，請手動輸入";
             }
         });
 
